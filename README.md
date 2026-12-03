@@ -69,7 +69,7 @@ For the 16-day forecast period, implemented a recursive prediction approach:
 
 ## Chronos 2: Zero-Shot Foundation Model
 
-A new version of the pipeline replaces the feature-engineering + LightGBM approach with [Amazon Chronos 2](https://github.com/amazon-science/chronos-forecasting), a pre-trained time series foundation model. Instead of hand-crafting lags, seasonality features, and holiday/oil covariates, the model consumes the raw sales history with minimal feature engineering and forecasts the 16-day horizon zero-shot.
+A new version of the pipeline replaces the feature-engineering + LightGBM approach with [Amazon Chronos 2](https://github.com/amazon-science/chronos-forecasting), a pre-trained time series foundation model. Instead of hand-crafting lags, seasonality features, and holiday/oil covariates, the model consumes the raw sales history with minimal feature engineering(just holidays events) and forecasts the 16-day horizon zero-shot.
 
 ### Results
 
