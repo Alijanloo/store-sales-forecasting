@@ -66,3 +66,16 @@ For the 16-day forecast period, implemented a recursive prediction approach:
 
 ### 5. Evaluation Metric
 - **RMSLE (Root Mean Squared Logarithmic Error)**: Measures prediction accuracy on log-transformed scale
+
+## Chronos 2: Zero-Shot Foundation Model
+
+A new version of the pipeline replaces the feature-engineering + LightGBM approach with [Amazon Chronos 2](https://github.com/amazon-science/chronos-forecasting), a pre-trained time series foundation model. Instead of hand-crafting lags, seasonality features, and holiday/oil covariates, the model consumes the raw sales history directly and forecasts the 16-day horizon zero-shot.
+
+### Results
+
+| Model | Kaggle Test RMSLE |
+|---|---|
+| LightGBM (feature engineering pipeline) | 0.50727 |
+| **Chronos 2 (pre-trained)** | **0.39064** |
+
+The foundation model outperformed the original pipeline, **reducing RMSLE from 0.50727 to 0.39064 (~23% improvement)** on the Kaggle test set — without any task-specific feature engineering or training.
